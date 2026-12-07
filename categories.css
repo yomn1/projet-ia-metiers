@@ -1,0 +1,653 @@
+
+
+:root {
+    --marine: #1b1b5e;
+    --violet: #6c3df0;
+    --fond: #f1f4fc;
+    --texte: #1e2235;
+  
+    /* Couleurs par défaut (changent selon la page) */
+    --couleur: #6c3df0;
+    --couleur-fonce: #4b24c4;
+    --clair: #ece6ff;
+    --degrade-entete: linear-gradient(120deg, #ddd0ff, #f3eeff, #ffffff);
+  }
+  
+  .page-disparition {
+    --couleur: #e5384a;
+    --couleur-fonce: #b3202f;
+    --clair: #ffe1e5;
+    --degrade-entete: linear-gradient(120deg, #ffc9d0, #ffe9ec, #ffffff);
+  }
+  
+  .page-transformation {
+    --couleur: #f59e0b;
+    --couleur-fonce: #b36b00;
+    --clair: #ffeccb;
+    --degrade-entete: linear-gradient(120deg, #ffd998, #fff1d8, #ffffff);
+  }
+  
+  .page-emergent {
+    --couleur: #12a679;
+    --couleur-fonce: #0b7a58;
+    --clair: #d5f5ea;
+    --degrade-entete: linear-gradient(120deg, #b9ecd8, #e3f8f0, #ffffff);
+  }
+  
+  
+  /* ---------- 2. BASE ----------
+     Toutes les tailles sont en "rem" : la page
+     grandit automatiquement sur un grand écran.     */
+  
+  html {
+    font-size: clamp(16px, 1.1vw, 64px);
+  }
+  
+  body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: var(--fond);
+    color: var(--texte);
+    margin: 0;
+    min-height: 100vh;
+    font-size: 1rem;
+  }
+  
+  /* La page occupe toute la largeur et toute la hauteur */
+  .container-fluid {
+    padding: 0;
+  }
+  
+  .row {
+    --bs-gutter-x: 0;
+    margin: 0;
+    min-height: 100vh;
+  }
+  
+  h1,
+  h2,
+  h3 {
+    margin-top: 0;
+  }
+  
+  h2 {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--marine);
+  }
+  
+  h3 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--marine);
+  }
+  
+  p {
+    line-height: 1.6;
+  }
+  
+  
+  /* ---------- 3. MENU LATÉRAL ---------- */
+  
+  .menu-lateral {
+    width: 14rem;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 0.9rem;
+    color: white;
+    background-image: linear-gradient(180deg, #1b1b5e 0%, #2d1f7a 60%, #3b2a94 100%);
+  }
+  
+  .marque {
+    text-align: center;
+    margin-bottom: 2.2rem;
+  }
+  
+  .marque a {
+    color: white;
+    text-decoration: none;
+  }
+  
+  .marque h3 {
+    color: white;
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+    margin: 0;
+  }
+  
+  .menu .liens {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+  }
+  
+  .menu .liens li {
+    margin-bottom: 0.65rem;
+  }
+  
+  .menu .liens a {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: #d9d9ff;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 0.8rem;
+    transition: transform 0.3s, background-color 0.3s, color 0.3s;
+  }
+  
+  .menu .liens a:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateX(6px);
+  }
+  
+  /* Couleur au survol selon la catégorie */
+  .menu .danger:hover {
+    background-color: #e5384a;
+  }
+  
+  .menu .transformation:hover {
+    background-color: #f59e0b;
+  }
+  
+  .menu .emergent:hover {
+    background-color: #12a679;
+  }
+  
+  .menu .page-actuelle {
+    color: white;
+    background-color: var(--violet);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    animation: pulsation 2.5s ease-in-out infinite;
+  }
+  
+  .menu .page-actuelle.danger {
+    background-color: #e5384a;
+  }
+  
+  .menu .page-actuelle.transformation {
+    background-color: #f59e0b;
+  }
+  
+  .menu .page-actuelle.emergent {
+    background-color: #12a679;
+  }
+  
+  .bas-menu {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #b9b9ee;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  
+  /* ---------- 4. CONTENU PRINCIPAL ---------- */
+  
+  
+  .contenu {
+    display: grid;
+    grid-template-columns: 1fr 19rem;
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 1.9rem;
+    min-width: 0;
+    padding: 1.5rem 2rem;
+  }
+  
+  .contenu > .entete,
+  .contenu > .metiers,
+  .contenu > .competences,
+  .contenu > .bas {
+    grid-column: 1 / -1;   
+  }
+  
+  .contenu > .presentation {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  
+  .contenu > .bas {
+    align-self: end;       
+  }
+  
+  .titre-section {
+    margin-bottom: 1.1rem;
+  }
+  
+  .kicker {
+    margin-bottom: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.09rem;
+    color: var(--couleur);
+  }
+  
+  
+  .contenu > header,
+  .contenu > section,
+  .contenu > aside {
+    animation: apparition-bas 0.8s ease-out both;
+  }
+  
+  .contenu > section:nth-of-type(1) {
+    animation-delay: 0.15s;
+  }
+  
+  .contenu > section:nth-of-type(2) {
+    animation-delay: 0.3s;
+  }
+  
+  .contenu > section:nth-of-type(3) {
+    animation-delay: 0.45s;
+  }
+  
+  .contenu > aside {
+    animation-delay: 0.6s;
+  }
+  
+  
+  /* ---------- 5. ENTÊTE ---------- */
+  
+  .entete {
+      display: flex;
+      align-items: center;
+      min-height: 25rem;
+      padding: 3rem;
+      margin-bottom: 1.6rem;
+      border-radius: 1.4rem;
+      color: white;
+    
+      background-image: url("arriere.jpg");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    
+      box-shadow: 0px 8px 24px rgba(37, 99, 235, 0.3);
+    
+  }
+  
+  /* Grand cercle décoratif qui flotte */
+  .entete::after {
+    content: "";
+    position: absolute;
+    right: -3rem;
+    top: -3rem;
+    width: 16rem;
+    height: 16rem;
+    border-radius: 50%;
+    background-color: white;
+    opacity: 0.18;
+    animation: flotter 6s ease-in-out infinite;
+  }
+  
+  .texte-entete {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .texte-entete h1 {
+    font-size: 2.6rem;
+    font-weight: bold;
+    line-height: 1.2;
+    color: white;
+    animation: apparition-haut 1s ease-out;
+  }
+  
+  .texte-entete p {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+  }
+  
+  .texte-entete .kicker {
+    font-size: 0.9rem;
+  }
+  
+  
+  /* ---------- 6. PRÉSENTATION ---------- */
+  
+  .presentation,
+  .metiers,
+  .competences {
+    margin-bottom: 1.9rem;
+    padding: 1.5rem;
+    background-color: white;
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 16px rgba(27, 27, 94, 0.1);
+  }
+  
+  .intro {
+    margin-bottom: 1.2rem;
+    padding: 0.9rem 1.2rem;
+    font-size: 1.1rem;
+    background-color: var(--clair);
+    border-left: 0.3rem solid var(--couleur);
+    border-radius: 0.7rem;
+  }
+  
+  
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+  
+  .article {
+    padding: 1.2rem;
+    background-color: #f7f8fe;
+    border-top: 0.25rem solid var(--couleur);
+    border-radius: 1rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(27, 27, 94, 0.15);
+  }
+  
+  .article h3 {
+    color: var(--couleur-fonce);
+  }
+  
+  .article p {
+    margin-bottom: 0.6rem;
+  }
+  
+  
+  /* ---------- 7. LISTE DES MÉTIERS (cartes) ---------- */
+  
+  
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+  }
+  
+  .carte {
+    overflow: hidden;
+    background-color: white;
+    border: 2px solid var(--clair);
+    border-radius: 1.1rem;
+    box-shadow: 0 4px 14px rgba(27, 27, 94, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  }
+  
+  .carte:hover {
+    transform: translateY(-8px);
+    border-color: var(--couleur);
+    box-shadow: 0 12px 26px rgba(27, 27, 94, 0.18);
+  }
+  
+  .carte figure {
+    margin: 0;
+    overflow: hidden;
+    height: 11rem;
+    background-color: var(--clair);
+  }
+  
+  .carte img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+  }
+  
+  .carte:hover img {
+    transform: scale(1.08);
+  }
+  
+  .contenu-carte {
+    padding: 1.1rem 1.2rem 1.3rem 1.2rem;
+  }
+  
+  .contenu-carte h3 {
+    color: var(--couleur-fonce);
+  }
+  
+  .contenu-carte p {
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+  }
+  
+  .contenu-carte strong {
+    color: var(--couleur-fonce);
+  }
+  
+  
+  /* ---------- 8. COMPÉTENCES ---------- */
+  
+  
+  .liste-competences {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+  }
+  
+  .competence {
+    padding: 1.1rem;
+    text-align: center;
+    background-color: var(--clair);
+    border-radius: 1rem;
+    transition: transform 0.3s, background-color 0.3s;
+  }
+  
+  .competence:hover {
+    transform: translateY(-6px);
+    background-color: white;
+    box-shadow: 0 8px 20px rgba(27, 27, 94, 0.15);
+  }
+  
+  
+  .competence h3::before {
+    content: "✓ ";
+    color: var(--couleur);
+  }
+  
+  .competence p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+  }
+  
+  
+  /* ---------- 9. VIDÉO ---------- */
+
+  .video {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    width: 100%;
+    margin: 0 0 1.9rem 0;
+    padding: 1.2rem;
+    text-align: center;
+    background-color: var(--clair);
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 16px rgba(27, 27, 94, 0.1);
+  }
+  
+  .video iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 6px 18px rgba(27, 27, 94, 0.25);
+  }
+  
+  
+  /* ---------- 10. PIED DE PAGE ---------- */
+  
+  .bas {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 1.4rem 1.9rem;
+    color: white;
+    background-color: var(--marine);
+    border-radius: 1rem;
+  }
+  
+  .bas h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: white;
+  }
+  
+  .liens-footer {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  .liens-footer a {
+    margin-right: 1.5rem;
+    color: #b8e1ff;
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+  
+  .liens-footer a:last-child {
+    margin-right: 0;
+  }
+  
+  .liens-footer a:hover {
+    color: white;
+    text-decoration: underline;
+  }
+  
+  
+  /* ---------- 11. ANIMATIONS (@keyframes) ---------- */
+  
+  
+  @keyframes apparition-bas {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  
+  @keyframes apparition-haut {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes flotter {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+  
+    50% {
+      transform: translateY(18px);
+    }
+  }
+  @keyframes pulsation {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+  
+    50% {
+      transform: scale(1.04);
+    }
+  }
+  
+  
+  /* ---------- 12. MEDIA QUERIES (adaptation de l'écran) ---------- */
+  
+  
+  @media screen and (max-width: 1024px) {
+  
+    .contenu {
+      display: flex;
+      flex-direction: column;
+    }
+  
+    .video {
+      max-width: 45rem;
+      margin: 0 auto 1.9rem auto;
+    }
+  
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    .liste-competences {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  
+  @media screen and (max-width: 768px) {
+  
+    .row {
+      min-height: 0;
+    }
+  
+    .menu-lateral {
+      width: 100%;
+      height: auto;
+      position: static;
+      padding: 0.9rem;
+    }
+  
+    .marque {
+      margin-bottom: 0.9rem;
+    }
+  
+    .menu .liens {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  
+    .menu .liens li {
+      margin: 0 0.25rem 0.5rem 0.25rem;
+    }
+  
+    .bas-menu {
+      display: none;
+    }
+  
+    .contenu {
+      padding: 1rem;
+    }
+  
+    .entete {
+      padding: 1.5rem;
+    }
+  
+    .texte-entete h1 {
+      font-size: 1.9rem;
+    }
+  
+    .articles,
+    .grid,
+    .liste-competences {
+      grid-template-columns: 1fr;
+    }
+  
+    .bas {
+      flex-direction: column;
+      text-align: center;
+    }
+  
+    .bas h3 {
+      margin-bottom: 0.8rem;
+    }
+  }
